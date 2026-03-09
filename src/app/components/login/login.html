@@ -1,0 +1,14 @@
+
+<div class="auth-container">
+  <h2>Login</h2>
+  
+  <input [(ngModel)]="username" placeholder="Username (Name)" type="text">
+  <input [(ngModel)]="password" placeholder="Password" type="password">
+  
+  <button (click)="onLogin()">Login</button>
+
+  @if (errorMessage) {
+    <p style="color: red;">{{ errorMessage }}</p>
+  }
+</div>
+

@@ -1,0 +1,61 @@
+@if (trip) {
+<div class="details-container">
+    <div class="image-wrapper">
+        <img [src]="trip.image" [alt]="trip.name" class="main-img">
+        <div class="price-badge">{{ trip.price }}$</div>
+    </div>
+
+    <div class="info-content">
+        <header>
+            <h1>{{ trip.name }}</h1>
+            <div class="meta-data">
+                <span>📍 {{ trip.destination }}</span>
+                <span class="separator">|</span>
+                <span>{{ trip.endDate | date:'dd/MM/yyyy' }}-{{ trip.startDate | date:'dd/MM/yyyy' }} 📅 </span>
+            </div>
+        </header>
+
+        <p class="description">{{ trip.description }}</p>
+
+        <hr class="styled-hr">
+        <div class="action-area">
+            @if (!isUserRegistered) {
+            <div class="registration-box">
+                <h4>הרשמה לטיול</h4>
+                <input type="number" [(ngModel)]="numberOfPeople" min="1">
+                <button class="btn-register" (click)="onRegister()">הרשם עכשיו</button>
+            </div>
+            } @else {
+            <div class="cancel-box">
+                <p class="status-msg">✅ את/ה רשום/ה לטיול זה</p>
+                <button class="btn-cancel" (click)="onCancelRegistration()">בטל הרשמה</button>
+            </div>
+            }
+        </div>
+
+        <section class="bookings-section">
+            <h3>👥 רשומים לטיול ({{ tripBookings.length }})</h3>
+
+            <div class="bookings-grid">
+                @for (person of tripBookings; track person.id) {
+                <div class="person-card">
+                    <span class="user-icon">👤</span>
+                    <span class="user-name">{{ person.customerName }}</span>
+                </div>
+                } @empty {
+                <div class="no-bookings">
+                    <p>עדיין אין נרשמים לטיול זה. תהיו הראשונים!</p>
+                </div>
+                }
+            </div>
+        </section>
+
+        <button class="back-btn" routerLink="/all-trips">חזרה לרשימה</button>
+    </div>
+</div>
+} @else {
+<div class="loading-state">
+    <div class="spinner"></div>
+    <p>טוען את פרטי הטיול... אם זה לוקח זמן, בדקי את ה-Server</p>
+</div>
+}

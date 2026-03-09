@@ -1,0 +1,38 @@
+<div class="trips-container">
+    <div class="header-section">
+        <h2>רשימת כל הטיולים</h2>
+
+        @if (authService.isUserAdmin()) {
+        <button class="add-trip-btn" routerLink="/add-trip">
+            ➕ הוספת טיול חדש
+        </button>
+        }
+    </div>
+    <div class="trips-grid">
+        @for (trip of trips; track trip.id) {
+        <div class="trip-card" [routerLink]="['/trip-details', trip.id]">
+            <img [src]="trip.image" [alt]="trip.name" class="trip-image">
+
+            <div class="trip-info">
+                <h3>{{ trip.name }}</h3>
+                <p><strong>יעד:</strong> {{ trip.destination }} </p>
+
+                <button class="view-btn">צפייה בטיול </button>
+                @if (authService.isUserAdmin()) {
+                <div class="admin-controls">
+                    <button class="edit-btn" (click)="$event.stopPropagation(); navigateToEdit(trip.id)">
+                        עריכה ✏️
+                    </button>
+                    <button class="delete-btn" [disabled]="hasBookings(trip.id)"
+                        (click)="$event.stopPropagation(); deleteTrip(trip.id)">
+                        מחיקה 🗑️
+                    </button>
+                </div>
+                }
+            </div>
+        </div>
+        } @empty {
+        <p>טוען טיולים או שלא נמצאו טיולים כרגע...</p>
+        }
+    </div>
+</div>

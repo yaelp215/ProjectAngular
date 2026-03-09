@@ -1,0 +1,27 @@
+<div class="my-trips-container">
+  <header>
+    <h1>הטיולים שלי ✈️</h1>
+    <p>כאן מופיעים כל הטיולים שאליהם נרשמת</p>
+  </header>
+
+  @if (isLoading) {
+    <div class="loader">טוען את הטיולים שלך...</div>
+  } @else {
+    <div class="trips-grid">
+      @for (trip of myTrips; track trip.id) {
+        <div class="trip-card" [routerLink]="['/trip-details', trip.id]">
+          <img [src]="trip.image" [alt]="trip.name">
+          <div class="card-content">
+            <h3>{{ trip.name }}</h3>
+            <p><strong>יעד:</strong> {{ trip.destination }} </p>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <p>עדיין לא נרשמת לאף טיול.</p>
+          <button routerLink="/all-trips">לכל הטיולים</button>
+        </div>
+      }
+    </div>
+  }
+</div>

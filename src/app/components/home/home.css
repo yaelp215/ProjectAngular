@@ -1,0 +1,43 @@
+/* סרגל ניווט עליון */
+.home-header {
+    background-color: #1a4d80; 
+    color: #fdfaf5; 
+    padding: 0 40px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.user-info h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-menu button {
+    background-color: transparent;
+    color: #fdfaf5;
+    border: 1px solid #fdfaf5;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.nav-menu button:hover {
+    background-color: #fdfaf5;
+    color: #1a4d80;
+}
+
+.content-area {
+    padding: 30px;
+    background-color: #fdfaf5;
+    min-height: calc(100vh - 70px);
+}

@@ -1,0 +1,139 @@
+.trips-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+  gap: 20px;
+  padding: 20px;
+}
+
+.trip-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.trip-card:hover {
+  transform: scale(1.02); 
+}
+
+.trip-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover; 
+}
+
+.trip-info {
+  padding: 15px;
+}
+
+.view-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* מיכל הכפתור העליון */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+h2 {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* כפתור הוספת טיול - סגנון יוקרתי */
+.add-trip-btn {
+    background-color: #000; /* שחור מודרני */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px; /* קצוות עגולים מאוד */
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.add-trip-btn:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+/* כפתור צפייה - עדין וקלאסי */
+.view-btn {
+    background-color: #0066FF; /* כחול נקי */
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 500;
+}
+
+/* אזור כפתורי אדמין - שקופים עם מסגרת */
+.admin-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.edit-btn, .delete-btn {
+    background: none;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    flex: 1;
+    transition: all 0.2s;
+}
+
+/* עריכה - מסגרת אפורה */
+.edit-btn {
+    border: 1px solid #ddd;
+    color: #666;
+}
+
+.edit-btn:hover {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* מחיקה - עדין, לא אדום צועק */
+.delete-btn {
+    border: 1px solid #ffcccc;
+    color: #ff4d4d;
+}
+
+.delete-btn:hover {
+    background-color: #fff5f5;
+}
+/* עיצוב כללי לכפתור כשהוא במצב מנוטרל */
+button:disabled {
+    background-color: #e0e0e0 !important; /* אפור בהיר */
+    color: #a0a0a0 !important;           /* טקסט אפור כהה */
+    border: 1px solid #d0d0d0 !important;
+    cursor: not-allowed;                 /* משנה את סמן העכבר לסימן "אסור" */
+    opacity: 0.7;                        /* הופך את הכפתור לקצת שקוף */
+    transform: none !important;          /* מבטל אפקטים של קפיצה ב-hover */
+    box-shadow: none !important;         /* מבטל צללים */
+}
+
+/* ביטול אפקט ה-Hover לכפתור חסום */
+button:disabled:hover {
+    background-color: #e0e0e0 !important;
+    filter: none !important;
+}

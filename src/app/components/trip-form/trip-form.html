@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>{{ isEditMode ? 'עריכת טיול' : 'הוספת טיול חדש' }}</h2>
+
+  <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>שם הטיול</label>
+      <input type="text" formControlName="name" placeholder="למשל: חופשה ביוון">
+    </div>
+
+    <div class="form-group">
+      <label>יעד</label>
+      <input type="text" formControlName="destination" placeholder="לאן נוסעים?">
+    </div>
+
+    <div class="form-group">
+      <label>מחיר ($)</label>
+      <input type="number" formControlName="price">
+    </div>
+
+    <div class="form-group">
+      <label>לינק לתמונה</label>
+      <input type="text" formControlName="image" placeholder="http://...">
+    </div>
+
+    <div class="button-group">
+      <button type="submit" [disabled]="tripForm.invalid">
+        {{ isEditMode ? 'עדכן טיול' : 'שמור טיול' }}
+      </button>
+      <button type="button" (click)="onCancel()">ביטול</button>
+    </div>
+  </form>
+</div>

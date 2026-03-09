@@ -1,0 +1,16 @@
+<div class="auth-container">
+  <h2>Register</h2>
+  
+  <input [(ngModel)]="username" placeholder="Username (Name)">
+  <input type="email" [(ngModel)]="email" placeholder="Email Address">
+  <input type="password" [(ngModel)]="password" placeholder="Password">
+  <input type="password" [(ngModel)]="passwordVerify" placeholder="Verify Password">
+  
+  <button (click)="onRegister()">Register</button>
+  
+  @if (errorMessage) {
+    <p style="color: red;">{{ errorMessage }}</p>
+  }
+  
+  <a routerLink="/login">כבר רשום? התחבר כאן</a>
+</div>
