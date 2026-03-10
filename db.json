@@ -119,13 +119,6 @@
       "price": 1500,
       "description": "Hagia Sophia, Blue Mosque, and Bosphorus cruise.",
       "image": "https://picsum.photos/id/1049/400/200"
-    },
-    {
-      "id": "b2e2",
-      "name": "yael",
-      "destination": "perelman",
-      "price": 100000,
-      "image": "https://picsum.photos/seed/picsum/200/300"
     }
   ],
   "bookings": [
@@ -170,6 +163,24 @@
       "tripId": 1,
       "userId": 1,
       "people": 3
+    },
+    {
+      "id": "cae8",
+      "tripId": "9",
+      "userId": "1",
+      "people": 2
+    },
+    {
+      "id": "45ed",
+      "tripId": "5",
+      "userId": "1",
+      "people": 2
+    },
+    {
+      "id": "2290",
+      "tripId": "8",
+      "userId": "1",
+      "people": 2
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

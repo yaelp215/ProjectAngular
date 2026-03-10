@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ServiceAuth } from '../../services/Auth/auth'; 
 
 @Component({
   selector: 'app-home',
@@ -10,14 +11,20 @@ import { CommonModule } from '@angular/common';
   styleUrl: './home.css'
 })
 export class HomeComponent implements OnInit {
-fullName: string = 'אורח';
-  constructor(private router: Router) {}
+  userName: string = '';
+  constructor(private ServiceAuth : ServiceAuth , private router: Router) {}
 
   ngOnInit(): void {
-    this.fullName = 'משתמש מחובר'; 
+    const user = this.ServiceAuth.getCurrentUser();
+    if (user) {
+      this.userName = user.name;
+    } else {
+     this.router.navigate(['/login']);
+    }
   }
 
   onLogout(): void {
-    this.router.navigate(['/login']);
+   this.ServiceAuth.setCurrentUser(null);
+     this.router.navigate(['/login']);
   }
 }

@@ -4,7 +4,6 @@
         <img [src]="trip.image" [alt]="trip.name" class="main-img">
         <div class="price-badge">{{ trip.price }}$</div>
     </div>
-
     <div class="info-content">
         <header>
             <h1>{{ trip.name }}</h1>
@@ -32,10 +31,8 @@
             </div>
             }
         </div>
-
         <section class="bookings-section">
             <h3>👥 רשומים לטיול ({{ tripBookings.length }})</h3>
-
             <div class="bookings-grid">
                 @for (person of tripBookings; track person.id) {
                 <div class="person-card">
@@ -49,8 +46,7 @@
                 }
             </div>
         </section>
-
-        <button class="back-btn" routerLink="/all-trips">חזרה לרשימה</button>
+      <button class="back-btn" routerLink="/home/all-trips">חזרה לרשימה</button>
     </div>
 </div>
 } @else {

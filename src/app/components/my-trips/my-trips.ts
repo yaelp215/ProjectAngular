@@ -24,9 +24,16 @@ export class MyTrips implements OnInit {
     private serviceAuth: ServiceAuth,
      private cdr: ChangeDetectorRef,
   ) { }
-  currentUserId: string = this.serviceAuth.getCurrentUser().id
+   currentUserId: string = '';
   ngOnInit(): void {
+    const user = this.serviceAuth.getCurrentUser();
+    if (user) {
+    this.currentUserId = user.id;
     this.loadMyTrips();
+  } else { 
+    console.warn("No user found, redirecting...");
+  }
+
   }
   loadMyTrips() {
     this.isLoading = true;

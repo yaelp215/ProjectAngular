@@ -13,6 +13,7 @@ export class ServiceAuth {
     this.currentUser = user;
   }
   getCurrentUser() {
+    console.log("Service: currentUser is:", this.currentUser);
     return this.currentUser;
   }
 
